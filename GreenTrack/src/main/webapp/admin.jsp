@@ -126,6 +126,44 @@
             </form>
         </div>
 
+		<!-- Habbits Registered -->
+		<h3>Registered Habbits </h3>
+		<table>
+			<tr>
+				<th>ID</th>
+				<th>Habit Name</th>
+				<th>Point</th>
+				<th>Created By</th>
+			</tr>
+			<%
+			try {
+                Class.forName("com.mysql.cj.jdbc.Driver");
+                conn = DriverManager.getConnection(url, user, pass);
+                stmt = conn.createStatement();
+                rs = stmt.executeQuery("SELECT * FROM habits_master");
+                while (rs.next()) {
+			%>
+			<tr>
+				<td><%= rs.getInt("habit_id") %></td>
+				<td><%= rs.getString("habit_name") %></td>
+				<td><%= rs.getInt("points") %></td>
+				<td><%= rs.getString("created_by") %></td>
+			</tr>
+			<%
+                    }
+                } catch (Exception e) {
+                    out.println("<tr><td colspan='4'>Error: " + e.getMessage() + "</td></tr>");
+                } finally {
+                    try {
+                        if (rs != null) rs.close();
+                        if (stmt != null) stmt.close();
+                        if (conn != null) conn.close();
+                    } catch (Exception ex) {
+                        out.println("<tr><td colspan='4'>Cleanup Error: " + ex.getMessage() + "</td></tr>");
+                    }
+                }
+            %>
+		</table>
         <!-- Show users -->
         <h3>Registered Users</h3>
         <table>
